@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘은 지원 — LEPUS LAB</title>
+
+  <link rel="canonical" href="https://lepuslab.dev/oneul/support">
+  <meta name="description" content="iOS 앱 '오늘은' 지원 페이지. 자주 묻는 것과 데이터 출처, 문의처 안내.">
+  <meta name="robots" content="index, follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    /* privacy.html 과 같은 규격. 표가 없어 그 부분만 뺐다. */
+    .legal { max-width: 760px; margin: 0 auto; padding: 3rem 0 5rem; line-height: 1.75; }
+    .legal h1 { margin-bottom: .5rem; }
+    .legal .legal-meta { opacity: .65; font-family: "DM Mono", monospace; font-size: .82rem; margin-bottom: 2.5rem; line-height: 1.9; }
+    .legal h2 { margin: 2.6rem 0 .8rem; font-size: 1.15rem; letter-spacing: .01em; }
+    .legal p, .legal li { opacity: .88; }
+    .legal a { text-decoration: underline; text-underline-offset: 3px; }
+    .legal strong { font-weight: 400; opacity: 1; }
+
+    /* 묻고 답하기 — 질문과 답을 한 덩어리로 묶는다.
+       h3 를 쓰면 화면 낭독기가 목록을 건너뛰며 질문만 훑을 수 있다. */
+    .qa { margin: 1.4rem 0 0; }
+    .qa h3 {
+      margin: 1.6rem 0 .35rem; font-size: 1rem; font-weight: 400;
+      line-height: 1.5; opacity: 1;
+    }
+    .qa h3:first-of-type { margin-top: 0; }
+    .qa p { margin: 0; }
+
+    @media (max-width: 640px) {
+      .legal { padding: 2rem 0 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/">LEPUS LAB</a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Primary">
+          <a href="/">← Home</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-live="polite">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Theme: System</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container legal">
+      <p class="eyebrow">Support</p>
+      <h1>지원 — 오늘은</h1>
+      <p class="legal-meta">
+        문의: <a href="mailto:contact@lepuslab.dev">contact@lepuslab.dev</a> (평일 답변)
+      </p>
+
+      <h2>자주 묻는 것</h2>
+
+      <div class="qa">
+        <h3>회원가입이 필요한가요?</h3>
+        <p>아니요. 계정 없이 바로 씁니다. 설정은 이 휴대폰에만 저장돼요.</p>
+
+        <h3>내 위치가 서버로 가나요?</h3>
+        <p>아니요. 위치는 휴대폰 안에서 가까운 동네와 측정소를 고르는 데만 쓰고, 서버에는 고른 지역과 측정소 이름만 보냅니다. 자세한 것은 <a href="/oneul/privacy">개인정보처리방침</a>을 보세요.</p>
+
+        <h3>옷차림 문장은 어떻게 정해지나요?</h3>
+        <p>기상청 단기예보로 나가는 시간·밖에 있는 시간·들어오는 시간의 체감온도를 계산하고, 기온 구간에 맞는 옷을 고릅니다. 비·눈 예보는 우산, 자외선·미세먼지(WHO 기준 또는 국내 기준)가 높으면 “주의”를 붙입니다. 저녁에 “추웠어/더웠어”를 알려 주시면 다음부터 0.5 °C씩 기준을 맞춰요.</p>
+
+        <h3>알림이 안 와요.</h3>
+        <p>iPhone 설정 &gt; 알림 &gt; 오늘은 에서 알림을 켜 주세요. 아침 알림은 나가는 시각 30분 전, 저녁 알림은 들어오는 시각 1시간 뒤에 와요.</p>
+
+        <h3>위치를 바꾸고 싶어요.</h3>
+        <p>설정 &gt; 위치·시간 다시 설정.</p>
+
+        <h3>내 데이터를 지우고 싶어요.</h3>
+        <p>설정 &gt; 내 데이터 지우기. 휴대폰에 저장한 설정·피드백·보정이 모두 지워지고 처음 화면으로 돌아가요.</p>
+      </div>
+
+      <h2>데이터 출처</h2>
+      <p>기상청 단기예보·생활기상지수, 한국환경공단 에어코리아 대기오염정보(실시간 자료는 확정되지 않은 측정 자료), 네이버 지도. 날씨 정보는 참고용입니다.</p>
+
+      <h2>문의</h2>
+      <p>
+        <a href="mailto:contact@lepuslab.dev">contact@lepuslab.dev</a> ·
+        <a href="/oneul/privacy">개인정보처리방침</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">LEPUS LAB</span>
+      <span>© 2026 LEPUS LAB. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
