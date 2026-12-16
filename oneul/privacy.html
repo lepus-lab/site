@@ -22,6 +22,7 @@
     .legal h1 { margin-bottom: .5rem; }
     .legal .legal-meta { opacity: .65; font-family: "DM Mono", monospace; font-size: .82rem; margin-bottom: 2.5rem; line-height: 1.9; }
     .legal h2 { margin: 2.6rem 0 .8rem; font-size: 1.15rem; letter-spacing: .01em; }
+    .legal h3 { margin: 1.8rem 0 .6rem; font-size: 1rem; }
     .legal p, .legal li { opacity: .88; }
     .legal ul { margin: .4rem 0 .4rem 1.1rem; padding-left: .4rem; }
     .legal li { margin: .35rem 0; }
@@ -83,7 +84,7 @@
       <p class="eyebrow">Privacy Policy</p>
       <h1>개인정보처리방침 — 오늘은</h1>
       <p class="legal-meta">
-        시행일: 2026-12-11 (이전 판 2026-12-10 · 2026-12-02)<br>
+        시행일: 2026-12-16 (이전 판 2026-12-11 · 2026-12-10 · 2026-12-02)<br>
         운영자: 레퍼스랩(LEPUS LAB)<br>
         개인정보 보호책임자: 황병식 · <!--email_off--><a href="mailto:contact@lepuslab.dev">contact@lepuslab.dev</a><!--email_on-->
       </p>
@@ -94,6 +95,7 @@
         <li>위치·시간 설정과 저녁 피드백, 개인 체감 보정은 <strong>이 휴대폰에만</strong> 저장합니다.</li>
         <li>휴대폰의 위치(위도·경도)는 가까운 동네와 미세먼지 측정소를 고르는 데 <strong>휴대폰 안에서만</strong> 쓰고, 서버나 다른 곳으로 보내지 않습니다.</li>
         <li>추적·분석 도구를 쓰지 않습니다. <strong>1.0.1 판부터</strong> 배너 광고가 들어가며, 관심사에 맞추지 않는 <strong>비맞춤 광고</strong>만 받습니다. 추적을 허락해 달라고 묻지 않습니다.</li>
+        <li><strong>1.1 판부터</strong> 옷차림 기준 제안을 직접 보내면 그 내용만 서버에 저장합니다. 누가 보냈는지 알 수 있는 정보는 함께 저장하지 않습니다 (<a href="#suggestions">2-1</a>).</li>
       </ul>
 
       <h2>2. 서버로 보내는 정보와 쓰는 곳</h2>
@@ -128,10 +130,21 @@
       </table>
 
       <ul>
-        <li>서버는 이 값으로 계산한 결과를 돌려주고 <strong>저장하지 않습니다.</strong></li>
+        <li>서버는 이 값으로 계산한 결과를 돌려주고 <strong>저장하지 않습니다.</strong> 직접 보낸 옷차림 기준 제안만 예외입니다 (<a href="#suggestions">2-1</a>).</li>
         <li>서버 접속 기록(접속한 IP 주소, 요청 경로, 시각)은 보안·장애 대응에만 쓰고 <strong>최대 3개월</strong> 뒤 지웁니다. 요청 내용(위 표의 값)은 기록하지 않습니다.</li>
         <li>이용자 수는 앱이 “오늘·이번 달·설치 후 처음 열었다”는 표시와 휴대폰 종류(iPhone·Android)만 보내고, 서버는 날짜별 합계 숫자만 올립니다. 기기 ID·IP·요청 내용으로 사람을 구별하지 않습니다.</li>
         <li>측정소 목록과 지역 이름 검색도 같은 서버에서 받으며, 검색어는 저장하지 않습니다.</li>
+      </ul>
+
+      <h3 id="suggestions">2-1. 옷차림 기준 제안 (1.1 판부터)</h3>
+      <p>‘옷차림 가이드 보는 법’ 화면에서 <strong>제안 보내기</strong>를 누를 때만 아래 값을 보내고 서버에 저장합니다. 누르지 않으면 아무것도 보내지 않습니다.</p>
+      <ul>
+        <li><strong>보내는 값</strong>: 바꾼 기준 온도(예: 반팔 23 °C → 21 °C), 직접 적은 옷 이름(12자까지), 메모(300자까지, 적은 경우만), 그때의 개인 체감 보정값, 글자판 종류, 앱 버전, 휴대폰 종류(iPhone·Android)</li>
+        <li><strong>함께 저장하는 것</strong>: 받은 날짜·시각</li>
+        <li><strong>저장하지 않는 것</strong>: IP 주소, 기기 ID, 위치, 나가는·들어오는 시각. 그래서 보낸 사람을 알아볼 수 없고, 특정 제안을 골라 지워 달라는 요청을 받아도 어느 것인지 찾을 수 없습니다.</li>
+        <li><strong>쓰는 곳</strong>: 운영자가 모아 보고 기본 옷차림 기준을 고치는 데 참고합니다. 오늘 문장 계산에는 쓰지 않습니다.</li>
+        <li><strong>보관</strong>: 받은 뒤 <strong>1년</strong>이 지나면 지우고, 1만 건이 넘으면 오래된 것부터 지웁니다.</li>
+        <li>메모에는 이름·연락처 같은 개인정보를 적지 말아 주세요.</li>
       </ul>
 
       <h2>3. 휴대폰에 저장하는 정보</h2>
@@ -161,6 +174,7 @@
 
       <h2>7. 바뀔 때</h2>
       <p>이 방침이 바뀌면 이 페이지와 앱 업데이트 안내로 알립니다.</p>
+      <p>2026-12-16: 1.1 판의 옷차림 기준 제안(2-1)을 더했습니다.</p>
 
       <h2>문의</h2>
       <p>
